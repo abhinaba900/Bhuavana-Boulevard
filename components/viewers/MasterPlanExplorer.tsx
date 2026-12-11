@@ -15,8 +15,8 @@ export function MasterPlanExplorer() {
       <div className="min-w-0 lg:w-[min(calc(100%-19rem),calc((100svh-12.5rem)*1.7778))]">
         <ZoomViewer
           src="/plans/master-plan.jpg"
-          width={2160}
-          height={1215}
+          width={4320}
+          height={2430}
           alt="Approved master plan of Bhuvana Boulevard: 55 villa plots in blocks A and B, internal driveways, clubhouse, pool, courts and parks"
           label="Master plan"
           maxScale={5}

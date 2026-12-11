@@ -123,7 +123,11 @@ def main():
         print(key, "split" if parts else "NOT SPLIT")
         for floor, part in zip(FLOORS, parts or []):
             save_jpg(part, os.path.join(OUT, "plans", f"{key}-{floor}.jpg"), 92)
-    save_jpg(Image.open(os.path.join(SRC, "site/master-plan-full.webp")), os.path.join(OUT, "plans", "master-plan.jpg"), 92)
+    mp = os.path.join(SRC, "enhanced", "master-plan.jpg")  # Real-ESRGAN animevideov3 x2 (line-art model: keeps labels intact)
+    if os.path.exists(mp):
+        shutil.copyfile(mp, os.path.join(OUT, "plans", "master-plan.jpg"))
+    else:
+        save_jpg(Image.open(os.path.join(SRC, "site/master-plan-full.webp")), os.path.join(OUT, "plans", "master-plan.jpg"), 92)
     logo()
 
 

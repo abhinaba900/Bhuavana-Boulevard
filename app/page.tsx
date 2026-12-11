@@ -371,7 +371,7 @@ function MasterPlan() {
           </Reveal>
         </div>
         <Reveal className="col-span-4 md:col-span-12 lg:col-span-8" delay={120}>
-          <ZoomViewer src="/plans/master-plan.jpg" width={2160} height={1215} alt="Approved master plan of Bhuvana Boulevard showing 55 villa plots, internal driveways, clubhouse, pool and landscaped parks" label="Master plan" />
+          <ZoomViewer src="/plans/master-plan.jpg" width={4320} height={2430} alt="Approved master plan of Bhuvana Boulevard showing 55 villa plots, internal driveways, clubhouse, pool and landscaped parks" label="Master plan" />
           <p className="mt-2 text-[0.6875rem] text-ink-soft">Master plan as supplied by the developer. Indicative, not to scale.</p>
         </Reveal>
       </div>

@@ -27,6 +27,9 @@ export function ZoomViewer({ src, alt, width, height, overlay, className = "", m
   const [s, setS] = useState(1);
   const [p, setP] = useState({ x: 0, y: 0 });
   const [full, setFull] = useState(false);
+  // Once zoomed, keep the largest file: the unzoomed one is only as wide as the box, so scaling it blurs.
+  const [hiRes, setHiRes] = useState(false);
+  if (s > 1 && !hiRes) setHiRes(true);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ d: number; s: number } | null>(null);
@@ -137,7 +140,7 @@ export function ZoomViewer({ src, alt, width, height, overlay, className = "", m
         onPointerCancel={(e) => pointers.current.delete(e.pointerId)}
       >
         <div className="absolute inset-0 origin-center transition-transform duration-200 ease-out will-change-transform" style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0) scale(${s})` }}>
-          <Image src={src} alt="" fill sizes={full ? "100vw" : "(min-width: 1024px) 70vw, 100vw"} className="pointer-events-none object-contain" draggable={false} />
+          <Image src={src} alt="" fill sizes={hiRes ? "3840px" : full ? "100vw" : "(min-width: 1024px) 70vw, 100vw"} className="pointer-events-none object-contain" draggable={false} />
           {overlay}
         </div>
       </div>
