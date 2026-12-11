@@ -205,7 +205,7 @@ export function LeadForm({ enquiryType = "site_visit", tone = "light", compact =
       <div ref={turnstileBox} className="mt-4" />
 
       <div className="mt-[clamp(1.25rem,3.5svh,2rem)] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" disabled={status === "sending"} className={`btn ${dark ? "btn-light" : "btn-primary"} w-full sm:w-auto`}>
+        <button type="submit" disabled={status === "sending"} className={`btn ${dark ? "btn-light" : "btn-primary"} w-full whitespace-nowrap sm:w-auto sm:shrink-0`}>
           {status === "sending" ? "Sending…" : submitLabel}
           {status !== "sending" && <Arrow />}
         </button>

@@ -258,8 +258,11 @@
     background-size: 5px 5px;
     background-repeat: no-repeat;
   }
+  /* Chrome/Edge on Windows and Android draw this list themselves, so padding applies; macOS/iOS use the native menu. */
   select.field option {
     color: var(--color-ink);
+    background: var(--color-ivory);
+    padding: 0.5rem 0.875rem;
   }
   .on-dark input.field[type="date"] {
     color-scheme: dark;
