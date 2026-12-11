@@ -54,14 +54,16 @@ export function Lightbox({ items, index, onClose, onIndex }: { items: Media[]; i
           <X className="size-6" strokeWidth={1.25} />
         </button>
       </div>
-      <div className="relative min-h-0 flex-1">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20">
+        {/* Never stretch past the file's own pixel size: some renders are only 564px wide. */}
         <Image
           key={m.src}
           src={m.src}
           alt={m.alt}
-          fill
+          width={m.width}
+          height={m.height}
           sizes="100vw"
-          className={`object-contain px-2 transition-opacity duration-500 sm:px-20 ${loaded ? "opacity-100" : "opacity-0"}`}
+          className={`h-auto max-h-full w-auto max-w-full transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
           onLoad={() => setLoaded(true)}
         />
         {items.length > 1 && (

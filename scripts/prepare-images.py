@@ -106,8 +106,16 @@ def logo():
 
 def main():
     os.makedirs(os.path.join(OUT, "brand"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "images"), exist_ok=True)
     for src, name in RENDERS.items():
-        save_jpg(Image.open(os.path.join(SRC, src)), os.path.join(OUT, "images", f"{name}.jpg"))
+        dest = os.path.join(OUT, "images", f"{name}.jpg")
+        enhanced = os.path.join(SRC, "enhanced", f"{name}.jpg")  # Real-ESRGAN x4plus upscale, capped at 2560px wide
+        if os.path.exists(enhanced):
+            shutil.copyfile(enhanced, dest)
+        elif src.endswith(".jpg"):
+            shutil.copyfile(os.path.join(SRC, src), dest)  # re-encoding a JPEG only loses detail
+        else:
+            save_jpg(Image.open(os.path.join(SRC, src)), dest, 95)
     for key, src in FLOOR_PLANS.items():
         im = Image.open(os.path.join(SRC, src)).convert("RGB")
         save_jpg(im, os.path.join(OUT, "plans", f"{key}-all-floors.jpg"), 92)
