@@ -1,5 +1,6 @@
 import "server-only";
 import type { Lead } from "@/lib/leads/schema";
+import { leadratAdapter } from "./leadrat";
 
 /**
  * Provider-independent CRM contract. Add a provider by implementing CrmAdapter in this
@@ -49,6 +50,8 @@ export function getCrmAdapter(): CrmAdapter | null {
   switch (provider) {
     case "webhook":
       return webhookAdapter;
+    case "leadrat":
+      return leadratAdapter;
     case "mock":
       return process.env.NODE_ENV === "production" ? null : mockAdapter;
     default:

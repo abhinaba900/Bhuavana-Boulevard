@@ -43,3 +43,17 @@ test("rate limit allows 5 per window then blocks", () => {
   assert.equal(rateLimited(ip, 1010), true);
   assert.equal(rateLimited(ip, 1000 + 11 * 60 * 1000), false);
 });
+
+test("Leadrat mapping keeps every detail and tags the project", async () => {
+  const { toLeadratLead } = await import("../lib/crm/leadrat.ts");
+  const r = leadRequestSchema.parse({ ...base, villa: "East Villa", visitDate: "2027-01-10", visitTime: "Morning", message: "Corner unit?" });
+  const body = toLeadratLead(normaliseLead(r, "1.0"), "Bhuvana Boulevard");
+  assert.equal(body.contactNo, "+919845012345");
+  assert.equal(body.enquiry.leadSource, "website");
+  assert.deepEqual(body.projectsList, ["Bhuvana Boulevard"]);
+  assert.equal("email" in body, false);
+  for (const s of ["Site visit request", "Villa: East Villa", "Preferred visit: 2027-01-10 Morning", "Message: Corner unit?", "source=google"]) assert.match(body.notes, new RegExp(s));
+  assert.equal("projectsList" in toLeadratLead(normaliseLead(r, "1.0"), undefined), false);
+  assert.equal(toLeadratLead(normaliseLead(r, "1.0"), undefined, "u-1").assignTo, "u-1");
+  assert.equal("assignTo" in toLeadratLead(normaliseLead(r, "1.0"), undefined, undefined), false);
+});
