@@ -69,7 +69,7 @@ export function SiteVisitProvider({ children }: { children: ReactNode }) {
             className="relative grid max-h-[100dvh] w-full grid-rows-[minmax(0,1fr)] animate-[rise_.55s_cubic-bezier(.22,.61,.36,1)] overflow-hidden bg-ivory md:max-h-[min(92dvh,52rem)] md:w-[min(92vw,68rem)] md:grid-cols-[0.9fr_1.1fr]"
           >
             <div className="relative hidden md:block">
-              <Image src={media.exteriorNight.src} alt="" fill sizes="40vw" className="object-cover" />
+              <Image src={media.exteriorNight.src} alt="" fill sizes="164vh" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/70 via-transparent to-transparent" />
               <p className="absolute bottom-8 left-8 right-8 font-serif text-[1.75rem] leading-tight text-ivory italic">A world of your own.</p>
               <span className="absolute top-4 left-4 bg-forest-deep/55 px-2 py-1 text-[0.625rem] tracking-[0.08em] text-ivory">Artist’s impression</span>

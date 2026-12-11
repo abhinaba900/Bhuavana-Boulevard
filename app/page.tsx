@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { media } from "@/content/media";
+import { fullBleedSizes } from "@/lib/image-sizes";
 import { contact, pricing, project, rera } from "@/content/site";
 import { faqs, lifestyleReel, masterPlanLegend } from "@/content/places";
 import { Arrow, ArchImage, ButtonLink, EmblemLines, Reveal, SectionLabel, TextLink } from "@/components/ui/primitives";
@@ -53,7 +54,7 @@ function Hero() {
       <HeroMotion />
       <div className="absolute inset-0">
         <div data-hero-img className="absolute inset-0 will-change-transform">
-          <Image src={media.exteriorNight.src} alt={media.exteriorNight.alt} fill priority sizes="100vw" className="object-cover object-[30%_50%] md:object-center" />
+          <Image src={media.exteriorNight.src} alt={media.exteriorNight.alt} fill priority sizes={fullBleedSizes} className="object-cover object-[30%_50%] md:object-center" />
         </div>
         {/* Gradient kept to the edges so the photograph stays luminous */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,41,34,.45)_0%,rgba(28,41,34,0)_28%,rgba(28,41,34,0)_45%,rgba(28,41,34,.78)_100%)]" />
@@ -245,7 +246,7 @@ function Residences() {
     <section id="floorplan" aria-labelledby="res-title" className="on-dark bg-forest text-ivory">
       <div className="relative h-[70svh] min-h-[26rem] overflow-hidden md:h-[72svh]">
         <div data-parallax className="absolute -inset-y-[8%] inset-x-0">
-          <Image src={media.exteriorCourt.src} alt={media.exteriorCourt.alt} fill sizes="100vw" className="object-cover object-[65%_50%]" />
+          <Image src={media.exteriorCourt.src} alt={media.exteriorCourt.alt} fill sizes={fullBleedSizes} className="object-cover object-[65%_50%]" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-forest" />
         <span className="absolute top-5 right-[var(--gutter)] text-[0.625rem] tracking-[0.08em] text-ivory/70">Artist’s impression</span>

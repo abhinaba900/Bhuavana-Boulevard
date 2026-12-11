@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { kindLabel, type Media } from "@/content/media";
+import { coverSizes } from "@/lib/image-sizes";
 
 export function SectionLabel({ children, className = "", index }: { children: ReactNode; className?: string; index?: string }) {
   return (
@@ -45,6 +46,7 @@ type ImgProps = {
 
 /** ArchitecturalImage: crops via object-fit, always labels renders. */
 export function ArchImage({ media, className = "", sizes, priority, aspect, position = "50% 50%", tag = true, reveal = true, hover = false, rounded = "" }: ImgProps) {
+  sizes = coverSizes(sizes, media, aspect);
   return (
     <div
       data-reveal={reveal ? "mask" : undefined}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { kindLabel, type Media } from "@/content/media";
+import { fullBleedSizes } from "@/lib/image-sizes";
 import { site } from "@/content/site";
 import { HeroMotion } from "@/components/home/HeroMotion";
 
@@ -39,7 +40,7 @@ export function PageHero({
       <HeroMotion />
       <div className="absolute inset-0">
         <div data-hero-img className="absolute inset-0">
-          <Image src={media.src} alt={media.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: position }} />
+          <Image src={media.src} alt={media.alt} fill priority sizes={fullBleedSizes} className="object-cover" style={{ objectPosition: position }} />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,41,34,.5)_0%,rgba(28,41,34,0)_30%,rgba(28,41,34,.05)_50%,rgba(28,41,34,.8)_100%)]" />
       </div>
