@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { media } from "@/content/media";
 import { PageHero } from "@/components/ui/PageHero";
 import { ArchImage, EmblemLines, Reveal, SectionLabel, TextLink } from "@/components/ui/primitives";
+import { pageMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "About VSPR Developers | Bhuvana Boulevard",
   description: "VSPR Developers, the team behind Bhuvana Boulevard: a villa community off Varthur Road, Bengaluru, where personal space and shared experiences coexist.",
-  alternates: { canonical: "/our-story" },
-  openGraph: { url: "/our-story", images: [media.entrance.src] },
+  ...pageMeta("/our-story", media.exteriorRow),
 };
 
 const values = [

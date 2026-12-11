@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { analytics, contact, project, rera, site } from "@/content/site";
 import { media } from "@/content/media";
+import { pageMeta } from "@/lib/og";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics, BrandLoader, MobileActionBar, RevealObserver } from "@/components/layout/SiteEffects";
@@ -19,13 +20,9 @@ export const metadata: Metadata = {
   description:
     "Discover Bhuvana Boulevard, a collection of premium 4 BHK villas off Varthur Road, Bengaluru, featuring private lifts, terrace gardens and thoughtfully planned community amenities. Arrange a site visit.",
   applicationName: site.name,
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: "en_IN",
-    images: [{ url: media.exteriorNight.src, width: 1280, height: 720, alt: media.exteriorNight.alt }],
-  },
-  twitter: { card: "summary_large_image" },
+  // Fallback for routes without their own (e.g. 404); every page sets its own image.
+  openGraph: pageMeta("/", media.exteriorNight).openGraph,
+  twitter: pageMeta("/", media.exteriorNight).twitter,
   icons: { icon: "/brand/icon.png", apple: "/brand/apple-icon.png" },
   robots: isProd ? { index: true, follow: true } : { index: false, follow: false },
   verification: analytics.searchConsoleVerification ? { google: analytics.searchConsoleVerification } : undefined,

@@ -8,7 +8,10 @@ export const site = {
   name: "Bhuvana Boulevard",
   descriptor: "Private Villa Residences",
   tagline: "A world of your own.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://bhuvanaboulevard.com",
+  // Until the custom domain is live, fall back to Vercel's production URL so share previews resolve.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://bhuvanaboulevard.com"),
   developer: "VSPR Developers",
   designCredit: { name: "Third Eye Creative", url: "" },
 } as const;

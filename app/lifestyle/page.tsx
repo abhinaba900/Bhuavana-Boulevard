@@ -4,12 +4,12 @@ import { amenityGroups } from "@/content/places";
 import { PageHero } from "@/components/ui/PageHero";
 import { ArchImage, EmblemLines, italicLast, Reveal, SectionLabel } from "@/components/ui/primitives";
 import { SiteVisitButton } from "@/components/forms/SiteVisit";
+import { pageMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Villa Community Amenities | Bhuvana Boulevard",
   description: "A multi-level clubhouse, swimming pool, courts, skating rink, amphitheatre, gardens and a business centre at Bhuvana Boulevard, off Varthur Road, Bengaluru.",
-  alternates: { canonical: "/lifestyle" },
-  openGraph: { url: "/lifestyle", images: [media.waterBody.src] },
+  ...pageMeta("/lifestyle", media.waterBody),
 };
 
 export default function LifestylePage() {

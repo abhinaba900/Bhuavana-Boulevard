@@ -5,12 +5,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionLabel } from "@/components/ui/primitives";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { pageMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Book a Site Visit | Bhuvana Boulevard",
   description: "Arrange a visit to Bhuvana Boulevard, opposite Campan Valley, off Varthur Road, Bengaluru. Call +91 63648 57534 or request a site visit online.",
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact", images: [media.entrance.src] },
+  ...pageMeta("/contact", media.entrance),
 };
 
 export default function ContactPage() {

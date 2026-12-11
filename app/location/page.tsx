@@ -7,12 +7,12 @@ import { ArchImage, Reveal, SectionLabel } from "@/components/ui/primitives";
 import { LocationExplorer } from "@/components/location/LocationExplorer";
 import { SiteVisitButton } from "@/components/forms/SiteVisit";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { pageMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Villas off Varthur Road, East Bengaluru | Bhuvana Boulevard",
   description: "Bhuvana Boulevard is located opposite Campan Valley, off Varthur Road, Bengaluru 560087, within reach of Whitefield, schools, hospitals and shopping destinations.",
-  alternates: { canonical: "/location" },
-  openGraph: { url: "/location", images: [media.entrance.src] },
+  ...pageMeta("/location", media.exteriorStreet),
 };
 
 export default function LocationPage() {

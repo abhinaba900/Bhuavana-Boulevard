@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { legal, pricing, rera, site } from "@/content/site";
 import { areaNote } from "@/content/residences";
 import { LegalPage } from "@/components/ui/LegalPage";
+import { pageMeta } from "@/lib/og";
+import { media } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Disclaimer | Bhuvana Boulevard",
   description: "Important information about images, plans, specifications, pricing and availability shown on the Bhuvana Boulevard website.",
-  alternates: { canonical: "/disclaimer" },
+  ...pageMeta("/disclaimer", media.exteriorNight),
 };
 
 export default function DisclaimerPage() {

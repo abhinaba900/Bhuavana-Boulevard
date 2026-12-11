@@ -14,10 +14,11 @@ import { LocationExplorer } from "@/components/location/LocationExplorer";
 import { LightboxGroup } from "@/components/gallery/Lightbox";
 import { ZoomViewer } from "@/components/viewers/ZoomViewer";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { pageMeta } from "@/lib/og";
 
 export const metadata = {
   title: "Luxury 4 BHK Villas in Varthur, Bengaluru | Bhuvana Boulevard",
-  alternates: { canonical: "/" },
+  ...pageMeta("/", media.exteriorNight),
 };
 
 const faqLd = {

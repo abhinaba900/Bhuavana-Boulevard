@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { media, galleryOrder } from "@/content/media";
 import { PageHero } from "@/components/ui/PageHero";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { pageMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Bhuvana Boulevard Villas – Photos & Gallery",
   description: "Architectural renders of the villas, interiors, terrace gardens and community amenities at Bhuvana Boulevard, off Varthur Road, Bengaluru.",
-  alternates: { canonical: "/gallery" },
-  openGraph: { url: "/gallery", images: [media.living.src] },
+  ...pageMeta("/gallery", media.living),
 };
 
 export default function GalleryPage() {

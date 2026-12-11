@@ -7,12 +7,12 @@ import { ArchImage, Reveal, SectionLabel } from "@/components/ui/primitives";
 import { VillaExplorer } from "@/components/viewers/VillaExplorer";
 import { Accordion } from "@/components/ui/Accordion";
 import { Invitation } from "@/components/home/Invitation";
+import { pageMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Villas with Private Lifts & Terrace Gardens in Varthur | Bhuvana Boulevard",
   description: "Four-bedroom villas from 2,915 to 3,685 sq. ft. (SBA) with private lifts and terrace gardens. Explore configurations, floor plans and specifications at Bhuvana Boulevard.",
-  alternates: { canonical: "/residences" },
-  openGraph: { url: "/residences", images: [media.exteriorDay.src] },
+  ...pageMeta("/residences", media.exteriorDay),
 };
 
 const signature = [

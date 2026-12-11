@@ -6,12 +6,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal, SectionLabel } from "@/components/ui/primitives";
 import { MasterPlanExplorer } from "@/components/viewers/MasterPlanExplorer";
 import { SiteVisitButton } from "@/components/forms/SiteVisit";
+import { pageMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Bhuvana Boulevard Master Plan & Villa Layouts",
   description: "Explore the Bhuvana Boulevard master plan: 55 villas across three acres, landscaped avenues, clubhouse, pool, courts and parks, off Varthur Road, Bengaluru.",
-  alternates: { canonical: "/master-plan" },
-  openGraph: { url: "/master-plan", images: [media.aerial.src] },
+  ...pageMeta("/master-plan", media.aerial),
 };
 
 export default function MasterPlanPage() {

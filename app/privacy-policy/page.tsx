@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { contact, legal, site } from "@/content/site";
 import { LegalPage } from "@/components/ui/LegalPage";
+import { pageMeta } from "@/lib/og";
+import { media } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Bhuvana Boulevard",
   description: "How Bhuvana Boulevard and VSPR Developers collect, use and protect personal information submitted through this website.",
-  alternates: { canonical: "/privacy-policy" },
+  ...pageMeta("/privacy-policy", media.exteriorNight),
 };
 
 export default function PrivacyPage() {

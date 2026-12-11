@@ -55,6 +55,9 @@ FLOOR_PLANS = {
 }
 FLOORS = ["ground", "first", "second", "terrace"]
 
+# Share previews (og:image): 1200x630 is what Facebook, LinkedIn, X and WhatsApp expect.
+OG = ["exterior-night", "exterior-day", "exterior-row", "exterior-street", "entrance-gate", "aerial", "living", "water-body"]
+
 
 def save_jpg(im, path, q=86):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -128,6 +131,13 @@ def main():
         shutil.copyfile(mp, os.path.join(OUT, "plans", "master-plan.jpg"))
     else:
         save_jpg(Image.open(os.path.join(SRC, "site/master-plan-full.webp")), os.path.join(OUT, "plans", "master-plan.jpg"), 92)
+    for name in OG:
+        im = Image.open(os.path.join(OUT, "images", f"{name}.jpg"))
+        s = max(1200 / im.width, 630 / im.height)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        x, y = (im.width - 1200) // 2, (im.height - 630) // 2
+        # q85 keeps every file well under WhatsApp's ~300 KB preview limit.
+        save_jpg(im.crop((x, y, x + 1200, y + 630)), os.path.join(OUT, "og", f"{name}.jpg"), 85)
     logo()
 
 
