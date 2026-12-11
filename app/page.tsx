@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { media } from "@/content/media";
-import { fullBleedSizes } from "@/lib/image-sizes";
+import { coverSizes, fullBleedSizes } from "@/lib/image-sizes";
 import { contact, pricing, project, rera } from "@/content/site";
 import { faqs, lifestyleReel, masterPlanLegend } from "@/content/places";
 import { Arrow, ArchImage, ButtonLink, EmblemLines, Reveal, SectionLabel, TextLink } from "@/components/ui/primitives";
@@ -391,6 +391,15 @@ function GalleryPreview() {
     "col-span-2 md:col-span-4 aspect-square md:aspect-[4/5]",
     "col-span-2 md:col-span-12 aspect-square md:aspect-[24/9]",
   ];
+  // Tile widths from `layout` (4-col mobile grid, 12-col from md).
+  const tileSizes = [
+    "(min-width: 768px) 58vw, 100vw",
+    "(min-width: 768px) 42vw, 50vw",
+    "(min-width: 768px) 33vw, 50vw",
+    "(min-width: 768px) 33vw, 100vw",
+    "(min-width: 768px) 33vw, 50vw",
+    "(min-width: 768px) 100vw, 50vw",
+  ];
   return (
     <section id="gallery" aria-labelledby="gal-title" className="py-[var(--section-y)]">
       <div className="shell">
@@ -413,7 +422,7 @@ function GalleryPreview() {
           {items.map((m, i) => (
             <figure key={m.src} className={`${layout[i]} group relative`}>
               <button type="button" data-lightbox-index={i} className="img-hover absolute inset-0 block w-full overflow-hidden text-left" aria-label={`View ${names[i]} full screen`}>
-                <ArchImage media={m} sizes="(min-width: 768px) 50vw, 50vw" tag={false} />
+                <ArchImage media={m} sizes={coverSizes(tileSizes[i], m, layout[i])} tag={false} />
               </button>
               <figcaption className="pointer-events-none absolute bottom-0 left-0 bg-ivory px-3 pt-2 pb-1 text-[0.75rem] font-medium tracking-[0.04em]">{names[i]}</figcaption>
             </figure>

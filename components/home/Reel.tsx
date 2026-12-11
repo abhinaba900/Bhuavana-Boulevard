@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { kindLabel, type Media } from "@/content/media";
+import { coverSizes } from "@/lib/image-sizes";
 
 /** Horizontal scroll-snap gallery: native swipe on touch, arrows + drag on desktop, progress line, 3s auto-slide. Never captures vertical scroll. */
 const AUTO_MS = 3000;
@@ -106,7 +107,7 @@ export function Reel({ items, label }: { items: { title: string; image: Media }[
           <li key={it.title} className="w-[86vw] shrink-0 snap-start sm:w-[min(30rem,50svh)]">
             <figure>
               <div className="img-hover relative aspect-[4/3] overflow-hidden bg-sand/30">
-                <Image src={it.image.src} alt={it.image.alt} fill sizes="(min-width: 640px) 30rem, 86vw" className="pointer-events-none object-cover" draggable={false} />
+                <Image src={it.image.src} alt={it.image.alt} fill sizes={coverSizes("(min-width: 640px) 30rem, 86vw", it.image, "aspect-[4/3]")} className="pointer-events-none object-cover" draggable={false} />
                 <span className="absolute right-3 bottom-3 bg-forest-deep/55 px-2 py-1 text-[0.625rem] tracking-[0.08em] text-ivory">{kindLabel[it.image.kind]}</span>
               </div>
               <figcaption className="mt-5 flex items-baseline gap-4">
